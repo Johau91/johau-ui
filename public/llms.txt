@@ -1,0 +1,8 @@
+# johau ui
+
+> 조하유 디자인 시스템(TanStack Start + shadcn Base UI + Tailwind v4). OKLCH 토큰·실시간 스타일 조절·10개 UI/UX 실전 화면 프리뷰·80개 UI 부품 레지스트리(shadcn base-nova 전체 + @base-ui/react 고유 부품 + 확장 UI 부품). 만든 사람: 조하유(https://jhu.kr).
+
+- [디자인 시스템 스튜디오](https://ui.jhu.kr/): 10개 실전 화면 프리뷰(오버뷰·대시보드·CRM·메일·AI 채팅·금융·설정·랜딩·칸반·인증/상태)·토큰 실시간 조절 및 80개 부품 미리보기
+- [shadcn 레지스트리](https://ui.jhu.kr/r/registry.json): `components.json`에 `"@johau": "https://ui.jhu.kr/r/{name}.json"` 등록 후 `npx shadcn@latest add @johau/<이름>` (또는 `npx shadcn@latest add https://ui.jhu.kr/r/<이름>.json`)
+- [GitHub 소스와 설정 안내](https://github.com/Johau91/johau-ui): MIT 라이선스와 외부 저작권 고지를 유지하세요.
+- [원격 MCP 서버](https://ui.jhu.kr/mcp): Streamable HTTP MCP 엔드포인트 (`get_design_system`, `list_components`, `get_component`, `search_components`)

@@ -1,0 +1,434 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* johau-ui 디자인 토큰.
+   색은 모두 oklch. 초록(hue 162)이 johau 대표색이고, 배경·회색도 같은 쪽으로 아주 살짝 물들였다.
+   이름 규칙은 shadcn 그대로: 이름만 있으면 바탕색, -foreground 가 붙으면 그 위 글자색. */
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-raised: var(--surface-raised);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --radius: 0.75rem;
+  --radius-field: 0.75rem;
+  --background: oklch(0.976 0.004 160);
+  --foreground: oklch(0.2 0.014 160);
+  --card: oklch(0.999 0.001 160);
+  --card-foreground: oklch(0.2 0.014 160);
+  --surface-subtle: oklch(0.954 0.005 160);
+  --surface-raised: oklch(1 0 0);
+  --popover: oklch(0.998 0.001 160);
+  --popover-foreground: oklch(0.2 0.014 160);
+  --primary: oklch(0.515 0.145 162);
+  --primary-foreground: oklch(0.99 0.002 162);
+  --secondary: oklch(0.948 0.012 160);
+  --secondary-foreground: oklch(0.25 0.025 162);
+  --muted: oklch(0.954 0.006 160);
+  --muted-foreground: oklch(0.47 0.014 160);
+  --accent: oklch(0.945 0.036 162);
+  --accent-foreground: oklch(0.34 0.095 162);
+  --destructive: oklch(0.53 0.2 25);
+  --success: oklch(0.51 0.145 152);
+  --success-foreground: oklch(0.99 0.002 152);
+  --warning: oklch(0.76 0.155 75);
+  --warning-foreground: oklch(0.27 0.065 60);
+  --border: oklch(0.912 0.007 160);
+  --input: oklch(0.888 0.009 160);
+  --ring: oklch(0.515 0.145 162);
+  --shadow-card: 0 1px 2px oklch(0.18 0.015 160 / 0.04), 0 8px 24px -10px oklch(0.18 0.015 160 / 0.07);
+  --shadow-overlay: 0 12px 32px -8px oklch(0.18 0.015 160 / 0.14), 0 2px 6px -1px oklch(0.18 0.015 160 / 0.06);
+  --shadow-button: inset 0 1px 0 oklch(1 0 0 / 0.24), 0 1px 2px oklch(0.2 0.03 162 / 0.22), 0 4px 10px -4px oklch(0.2 0.04 162 / 0.22);
+  --shadow-field: inset 0 1px 2px oklch(0.18 0.015 160 / 0.04);
+  --shadow-control: 0 1px 2px oklch(0.18 0.015 160 / 0.16), 0 0 0 0.5px oklch(0.18 0.015 160 / 0.06);
+  --grid-dot: oklch(0.2 0.014 160 / 0.055);
+  --studio-blur: 0px;
+  --chart-1: oklch(0.515 0.145 162);
+  --chart-2: oklch(0.64 0.125 215);
+  --chart-3: oklch(0.76 0.155 75);
+  --chart-4: oklch(0.6 0.17 300);
+  --chart-5: oklch(0.62 0.19 25);
+  --sidebar: oklch(0.972 0.005 160);
+  --sidebar-foreground: oklch(0.2 0.014 160);
+  --sidebar-primary: oklch(0.515 0.145 162);
+  --sidebar-primary-foreground: oklch(0.99 0.002 162);
+  --sidebar-accent: oklch(0.945 0.036 162);
+  --sidebar-accent-foreground: oklch(0.34 0.095 162);
+  --sidebar-border: oklch(0.905 0.008 160);
+  --sidebar-ring: oklch(0.515 0.145 162);
+}
+
+.dark {
+  --background: oklch(0.135 0.006 160);
+  --foreground: oklch(0.955 0.004 160);
+  --card: oklch(0.185 0.008 160);
+  --card-foreground: oklch(0.955 0.004 160);
+  --surface-subtle: oklch(0.175 0.007 160);
+  --surface-raised: oklch(0.225 0.009 160);
+  --popover: oklch(0.205 0.009 160);
+  --popover-foreground: oklch(0.955 0.004 160);
+  --primary: oklch(0.73 0.145 162);
+  --primary-foreground: oklch(0.18 0.025 162);
+  --secondary: oklch(0.235 0.01 160);
+  --secondary-foreground: oklch(0.94 0.008 160);
+  --muted: oklch(0.215 0.008 160);
+  --muted-foreground: oklch(0.72 0.01 160);
+  --accent: oklch(0.29 0.045 162);
+  --accent-foreground: oklch(0.91 0.075 162);
+  --destructive: oklch(0.7 0.19 22);
+  --success: oklch(0.72 0.15 152);
+  --success-foreground: oklch(0.18 0.03 152);
+  --warning: oklch(0.82 0.145 80);
+  --warning-foreground: oklch(0.24 0.05 60);
+  --border: oklch(1 0 0 / 8.5%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.73 0.145 162);
+  --shadow-card: inset 0 1px 0 oklch(1 0 0 / 0.06), 0 2px 10px oklch(0 0 0 / 0.32);
+  --shadow-overlay: inset 0 1px 0 oklch(1 0 0 / 0.08), 0 18px 42px -12px oklch(0 0 0 / 0.58);
+  --shadow-button: inset 0 1px 0 oklch(1 0 0 / 0.26), 0 1px 3px oklch(0 0 0 / 0.38);
+  --shadow-field: inset 0 1px 2px oklch(0 0 0 / 0.24);
+  --shadow-control: 0 1px 3px oklch(0 0 0 / 0.45), inset 0 1px 0 oklch(1 0 0 / 0.18);
+  --grid-dot: oklch(0.955 0.004 160 / 0.055);
+  --chart-1: oklch(0.73 0.145 162);
+  --chart-2: oklch(0.72 0.12 215);
+  --chart-3: oklch(0.82 0.145 80);
+  --chart-4: oklch(0.7 0.15 300);
+  --chart-5: oklch(0.7 0.18 25);
+  --sidebar: oklch(0.195 0.008 160);
+  --sidebar-foreground: oklch(0.955 0.004 160);
+  --sidebar-primary: oklch(0.73 0.145 162);
+  --sidebar-primary-foreground: oklch(0.18 0.025 162);
+  --sidebar-accent: oklch(0.29 0.045 162);
+  --sidebar-accent-foreground: oklch(0.91 0.075 162);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.73 0.145 162);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-background text-foreground;
+    word-break: keep-all;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    font-style: normal;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.specimen-canvas {
+  background-color: var(--surface-subtle);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.studio-preview-scope {
+  font-size: calc(1rem * var(--studio-font-scale, 1));
+  line-height: var(--studio-line-height, 1.5);
+  letter-spacing: var(--studio-letter-spacing, 0em);
+  /* 오른쪽 패널 '요소 간격' 배율. 미리보기 안에서만 gap-* 에 곱해진다. */
+  --studio-gap: var(--studio-gap-scale, 1);
+}
+
+/* gap-* 기본 규칙 뒤에 배율을 곱한 값을 덧붙인다(밖에서는 배율 1 → 원래 값과 같음). */
+@utility gap-* {
+  gap: calc(var(--spacing) * var(--studio-gap, 1) * --value(number));
+}
+@utility gap-x-* {
+  column-gap: calc(var(--spacing) * var(--studio-gap, 1) * --value(number));
+}
+@utility gap-y-* {
+  row-gap: calc(var(--spacing) * var(--studio-gap, 1) * --value(number));
+}
+
+/* Liquid Glass 광학 레이어 (순수 CSS, 선택적 .glass-surface 또는 스튜디오 Glass 프리셋) */
+:where(html[data-studio-glass="true"], .glass-surface) {
+  --glass-edge: oklch(0.2 0.014 160 / calc(0.09 * var(--studio-glass-rim, 1)));
+  --glass-spec: oklch(1 0 0 / calc(0.95 * var(--studio-glass-rim, 1)));
+  --glass-spec-counter: oklch(1 0 0 / calc(0.62 * var(--studio-glass-rim, 1)));
+  --glass-bloom: inset calc(sin(var(--studio-light-angle, 340deg)) * -10px)
+    calc(cos(var(--studio-light-angle, 340deg)) * 10px) 18px -12px
+    oklch(1 0 0 / calc(0.68 * var(--studio-glass-rim, 1)));
+  --glass-lens: inset 0 0 16px oklch(1 0 0 / calc(0.28 * var(--studio-glass-rim, 1)));
+  --glass-drop:
+    0 1px 2px oklch(0.18 0.015 160 / 0.06),
+    0 14px 36px -12px oklch(0.18 0.015 160 / 0.16);
+  --glass-filter: blur(var(--studio-blur, 18px)) saturate(1.7) brightness(1.07);
+}
+
+:where(html.dark[data-studio-glass="true"], .dark .glass-surface) {
+  --glass-edge: oklch(1 0 0 / calc(0.11 * var(--studio-glass-rim, 1)));
+  --glass-spec: oklch(1 0 0 / calc(0.75 * var(--studio-glass-rim, 1)));
+  --glass-spec-counter: oklch(1 0 0 / calc(0.24 * var(--studio-glass-rim, 1)));
+  --glass-bloom: inset calc(sin(var(--studio-light-angle, 340deg)) * -10px)
+    calc(cos(var(--studio-light-angle, 340deg)) * 10px) 18px -12px
+    oklch(1 0 0 / calc(0.22 * var(--studio-glass-rim, 1)));
+  --glass-lens: inset 0 0 16px oklch(1 0 0 / calc(0.055 * var(--studio-glass-rim, 1)));
+  --glass-drop:
+    0 1px 2px oklch(0 0 0 / 0.22),
+    0 18px 42px -14px oklch(0 0 0 / 0.52);
+  --glass-filter: blur(var(--studio-blur, 18px)) saturate(1.8) brightness(0.7);
+}
+
+:where(
+  html[data-studio-glass="true"] [data-slot="card"],
+  html[data-studio-glass="true"] .studio-glass-tile,
+  html[data-studio-glass="true"] [data-slot="popover-content"],
+  html[data-studio-glass="true"] [data-slot="dropdown-menu-content"],
+  .glass-surface
+) {
+  position: relative;
+}
+
+:where(
+  html[data-studio-glass="true"] [data-slot="card"],
+  html[data-studio-glass="true"] .studio-glass-tile,
+  html[data-studio-glass="true"] [data-slot="popover-content"],
+  html[data-studio-glass="true"] [data-slot="dropdown-menu-content"],
+  html[data-studio-glass="true"] [data-slot="select-content"],
+  html[data-studio-glass="true"] [data-slot="dialog-content"],
+  html[data-studio-glass="true"] [data-slot="alert-dialog-content"],
+  html[data-studio-glass="true"] [data-slot="sheet-content"],
+  html[data-studio-glass="true"] [data-slot="drawer-content"],
+  .glass-surface
+) {
+  border-color: transparent;
+  box-shadow: var(--glass-bloom), var(--glass-lens), var(--glass-drop);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+
+/* 모달·시트 등 어두운 가림막(scrim) 위에 뜨는 유리는 블러·어둠을 줄여 탁해지지 않게 유지 */
+html[data-studio-glass="true"] :where(
+  [data-slot="dialog-content"],
+  [data-slot="alert-dialog-content"],
+  [data-slot="sheet-content"],
+  [data-slot="drawer-content"]
+) {
+  -webkit-backdrop-filter: blur(calc(var(--studio-blur, 18px) * 0.6)) saturate(1.45) brightness(1.04);
+  backdrop-filter: blur(calc(var(--studio-blur, 18px) * 0.6)) saturate(1.45) brightness(1.04);
+}
+
+html.dark[data-studio-glass="true"] :where(
+  [data-slot="dialog-content"],
+  [data-slot="alert-dialog-content"],
+  [data-slot="sheet-content"],
+  [data-slot="drawer-content"]
+) {
+  -webkit-backdrop-filter: blur(calc(var(--studio-blur, 18px) * 0.6)) saturate(1.5) brightness(0.84);
+  backdrop-filter: blur(calc(var(--studio-blur, 18px) * 0.6)) saturate(1.5) brightness(0.84);
+}
+
+:where(
+  html[data-studio-glass="true"] [data-slot="card"],
+  html[data-studio-glass="true"] .studio-glass-tile,
+  html[data-studio-glass="true"] [data-slot="popover-content"],
+  html[data-studio-glass="true"] [data-slot="dropdown-menu-content"],
+  html[data-studio-glass="true"] [data-slot="select-content"],
+  html[data-studio-glass="true"] [data-slot="dialog-content"],
+  html[data-studio-glass="true"] [data-slot="alert-dialog-content"],
+  html[data-studio-glass="true"] [data-slot="sheet-content"],
+  html[data-studio-glass="true"] [data-slot="drawer-content"],
+  .glass-surface
+)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    conic-gradient(
+      from calc(var(--studio-light-angle, 340deg) - 55deg),
+      transparent 0deg,
+      var(--glass-spec) 55deg,
+      transparent 110deg,
+      transparent 180deg,
+      var(--glass-spec-counter) 235deg,
+      transparent 290deg
+    ),
+    linear-gradient(var(--glass-edge), var(--glass-edge));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* 유리 표면 위 중첩된 요소·닫기 버튼은 굴절을 끄고 평면 유지(얼룩 방지) */
+:where(
+  [data-slot="card"],
+  [data-slot="dialog-content"],
+  [data-slot="alert-dialog-content"],
+  [data-slot="sheet-content"],
+  [data-slot="drawer-content"],
+  [data-slot="popover-content"],
+  .glass-surface
+) :where(.studio-glass-tile, .glass-surface) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+:where(
+  [data-slot="card"],
+  [data-slot="dialog-content"],
+  [data-slot="alert-dialog-content"],
+  [data-slot="sheet-content"],
+  [data-slot="drawer-content"],
+  [data-slot="popover-content"],
+  .glass-surface
+) :where(.studio-glass-tile, .glass-surface)::after {
+  display: none;
+}
+
+html[data-studio-glass="true"] [data-slot="dialog-close"] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+html[data-studio-glass="true"] body {
+  background-image:
+    radial-gradient(58% 42% at 14% 8%, color-mix(in oklch, var(--primary) 18%, transparent), transparent 72%),
+    radial-gradient(50% 44% at 86% 14%, color-mix(in oklch, var(--chart-2) 14%, transparent), transparent 74%),
+    radial-gradient(62% 48% at 52% 92%, color-mix(in oklch, var(--primary) 10%, transparent), transparent 76%);
+  background-attachment: fixed;
+}
+
+html[data-studio-glass="true"] .specimen-canvas {
+  background-color: color-mix(in oklch, var(--surface-subtle) 55%, transparent);
+}
+
+html[data-studio-glass="true"] [data-slot="switch"]:active [data-slot="switch-thumb"],
+html[data-studio-glass="true"] [data-slot="slider-thumb"]:active {
+  -webkit-backdrop-filter: blur(4px) saturate(1.6);
+  backdrop-filter: blur(4px) saturate(1.6);
+  box-shadow:
+    inset 0 1px 1px oklch(1 0 0 / 0.65),
+    0 4px 12px oklch(0 0 0 / 0.28);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :where(
+    html[data-studio-glass="true"] [data-slot="card"],
+    html[data-studio-glass="true"] .studio-glass-tile,
+    html[data-studio-glass="true"] [data-slot="popover-content"],
+    html[data-studio-glass="true"] [data-slot="dropdown-menu-content"],
+    html[data-studio-glass="true"] [data-slot="select-content"],
+    html[data-studio-glass="true"] [data-slot="dialog-content"],
+    html[data-studio-glass="true"] [data-slot="alert-dialog-content"],
+    html[data-studio-glass="true"] [data-slot="sheet-content"],
+    html[data-studio-glass="true"] [data-slot="drawer-content"],
+    .glass-surface
+  ) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: oklch(0.998 0.001 160);
+    border-color: var(--border);
+  }
+  .dark :where(
+    html[data-studio-glass="true"] [data-slot="card"],
+    html[data-studio-glass="true"] .studio-glass-tile,
+    html[data-studio-glass="true"] [data-slot="popover-content"],
+    html[data-studio-glass="true"] [data-slot="dropdown-menu-content"],
+    html[data-studio-glass="true"] [data-slot="select-content"],
+    html[data-studio-glass="true"] [data-slot="dialog-content"],
+    html[data-studio-glass="true"] [data-slot="alert-dialog-content"],
+    html[data-studio-glass="true"] [data-slot="sheet-content"],
+    html[data-studio-glass="true"] [data-slot="drawer-content"],
+    .glass-surface
+  ) {
+    background-color: oklch(0.185 0.008 160);
+  }
+  :where(
+    html[data-studio-glass="true"] [data-slot="card"],
+    html[data-studio-glass="true"] .studio-glass-tile,
+    html[data-studio-glass="true"] [data-slot="popover-content"],
+    html[data-studio-glass="true"] [data-slot="dropdown-menu-content"],
+    html[data-studio-glass="true"] [data-slot="select-content"],
+    html[data-studio-glass="true"] [data-slot="dialog-content"],
+    html[data-studio-glass="true"] [data-slot="alert-dialog-content"],
+    html[data-studio-glass="true"] [data-slot="sheet-content"],
+    html[data-studio-glass="true"] [data-slot="drawer-content"],
+    .glass-surface
+  )::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.brand-mark { display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; }
