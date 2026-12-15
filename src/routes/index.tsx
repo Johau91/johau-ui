@@ -162,7 +162,7 @@ const STUDIO_TABS = [
   ["preview", "미리보기"],
   ["catalog", "부품"],
   ["system", "디자인 시스템"],
-  ["mcp", "MCP"],
+  ["mcp", "MCP · 스킬"],
 ] as const
 
 function focusCatalog() {

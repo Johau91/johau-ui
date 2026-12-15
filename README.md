@@ -2,13 +2,30 @@
 
 한국어로 부품을 찾고, 실제 화면 예시에서 색상과 모서리 모양을 조절한 다음, 필요한 React 코드만 가져가는 디자인 스튜디오입니다. AI 코딩 도구에서도 같은 부품을 검색하고 소스를 읽을 수 있습니다.
 
-[스튜디오 열기](https://ui.jhu.kr/) · [부품 목록](https://ui.jhu.kr/r/registry.json) · [MCP 서버](https://ui.jhu.kr/mcp) · [라이선스와 출처](THIRD_PARTY_NOTICES.md)
+[스튜디오 열기](https://ui.jhu.kr/) · [부품 목록](https://ui.jhu.kr/r/registry.json) · [디자인 스킬](skills/johau-ui-design/SKILL.md) · [MCP 연결 안내](https://ui.jhu.kr/?view=mcp) · [라이선스와 출처](THIRD_PARTY_NOTICES.md)
 
 ## 스튜디오에서 시작하기
 
 1. 스튜디오에서 **스타일**을 열어 대표색과 둥글기를 바꿉니다. 대시보드, 메일, 칸반 등 예시 화면 10개에서 결과를 확인합니다.
 2. **코드**에서 테마를 내보냅니다. 설정을 다시 편집하려면 JSON을 저장해 두세요.
 3. 검색창에서 `대화상자` 또는 `dialog`를 찾아 설치 명령을 복사합니다. 부품 80개, 훅 2개, 테마 1개를 제공합니다.
+
+## AI에 디자인 스킬 추가하기
+
+[`johau-ui-design`](skills/johau-ui-design/SKILL.md)은 AI가 기존 화면에서 버튼과 여백의 기준을 찾고, 한글 줄바꿈과 모바일 화면, 키보드 조작까지 점검하도록 돕습니다. [MCP](#mcp-연결)를 함께 연결하면 필요한 부품의 최신 코드도 조회할 수 있습니다.
+
+Node.js 24를 권장합니다. 작업할 프로젝트 폴더에서 [설치 도구](https://github.com/vercel-labs/skills)를 실행해 사용할 AI를 선택하세요. `-p`는 현재 프로젝트에만 설치합니다. 스킬만 추가되며 테마와 React 부품은 따로 설치합니다.
+
+```sh
+npx skills add Johau91/johau-ui --skill johau-ui-design -p
+```
+
+직접 설치할 때는 이 저장소의 `skills/johau-ui-design` 폴더를 아래 위치에 복사하세요. 같은 이름의 폴더가 있다면 먼저 내용을 비교하세요. 설치한 프로젝트에서 새 대화를 열고 다음과 같이 요청해 보세요.
+
+| 도구 | 프로젝트 내 설치 위치 | 요청 예시 |
+| --- | --- | --- |
+| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/johau-ui-design/` | `$johau-ui-design 기존 버튼과 여백을 살려 프로필 편집창을 만들어 줘.` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/johau-ui-design/` | `/johau-ui-design 모바일에서 이름이 길 때도 저장 버튼이 보이는지 검토해 줘.` |
 
 ## 내 프로젝트에 부품 추가하기
 

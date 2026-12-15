@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Copy, Globe, Heart, Home, Inbox, Lock, Mail, Plug, Search, Sparkles, Terminal, User, PanelsTopLeft as StudioMark } from "lucide-react"
+import { ArrowRight, Globe, Heart, Home, Inbox, Lock, Mail, Plug, Search, Sparkles, Terminal, User, PanelsTopLeft as StudioMark } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 
@@ -556,7 +556,7 @@ export function SystemSheetTab({
                 variant="default"
               />
               <Button variant="outline" size="sm" onClick={onGoMcp}>
-                <Plug /> MCP 연결 방법 보기
+                <Plug /> MCP와 디자인 스킬 보기
               </Button>
             </div>
           </CardContent>
@@ -567,11 +567,41 @@ export function SystemSheetTab({
 }
 
 export function McpGuideTab({ config, densityClass }: { config: StudioConfig; densityClass: string }) {
+  const skillExample = "기존 버튼과 여백을 살려 프로필 편집창을 만들어 줘."
   const promptText = generateDesignSystemPrompt(config, ALL_COMPONENT_NAMES)
   const curlExample = `curl -s ${DESIGN_MCP_URL} \\\n  -H "Content-Type: application/json" \\\n  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_component","arguments":{"name":"button"}}}'`
 
   return (
     <div className={`flex flex-col ${densityClass}`}>
+      <Card>
+        <CardHeader>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="flex items-center gap-2 text-base font-semibold tracking-tight">
+              <Sparkles className="size-4 text-primary" aria-hidden />
+              조하유 UI 디자인 스킬
+            </h2>
+            <a
+              href="https://github.com/Johau91/johau-ui/blob/main/skills/johau-ui-design/SKILL.md"
+              className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+            >
+              GitHub에서 스킬 읽기 <ArrowRight className="size-4" aria-hidden />
+            </a>
+          </div>
+          <CardDescription>
+            AI가 기존 화면의 버튼과 여백을 참고하고 한글 줄바꿈과 모바일 화면까지 점검하도록 안내해요.
+            MCP 연결은 선택 사항이며 UI 부품은 별도로 설치해요.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-3">
+          <p className="text-sm">프로젝트 폴더에서 아래 명령을 실행하고 사용할 도구를 선택하세요. Node.js 24를 권장해요.</p>
+          <SnippetBox title="스킬 설치 명령" text="npx skills add Johau91/johau-ui --skill johau-ui-design -p" />
+          <div className="grid gap-3 sm:grid-cols-2">
+            <SnippetBox title="Codex 요청 예시" text={`$johau-ui-design ${skillExample}`} />
+            <SnippetBox title="Claude Code 요청 예시" text={`/johau-ui-design ${skillExample}`} />
+          </div>
+        </CardContent>
+      </Card>
+
       <Card>
         <CardHeader>
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -678,26 +708,13 @@ export function McpGuideTab({ config, densityClass }: { config: StudioConfig; de
 }
 
 function SnippetBox({ title, text }: { title: string; text: string }) {
-  const [copied, setCopied] = useState(false)
   return (
     <div className="overflow-hidden rounded-xl border border-border bg-surface-subtle">
       <div className="flex items-center justify-between gap-2 border-b border-border px-3.5 py-2">
         <span className="font-mono text-xs text-muted-foreground">{title}</span>
-        <Button
-          size="xs"
-          variant="ghost"
-          onClick={async () => {
-            await navigator.clipboard.writeText(text)
-            setCopied(true)
-            toast.success("복사했어요")
-            setTimeout(() => setCopied(false), 1500)
-          }}
-        >
-          {copied ? <Check /> : <Copy />}
-          <span>{copied ? "복사됨" : "복사"}</span>
-        </Button>
+        <CopyButton text={text} ariaLabel={`${title} 복사`} size="xs" variant="ghost" />
       </div>
-      <pre className="overflow-x-auto p-3.5 font-mono text-xs leading-relaxed text-foreground">
+      <pre className="p-3.5 font-mono text-xs leading-relaxed whitespace-pre-wrap break-keep text-foreground [overflow-wrap:anywhere]">
         <code>{text}</code>
       </pre>
     </div>
