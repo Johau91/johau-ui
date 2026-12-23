@@ -1,5 +1,7 @@
 # johau UI
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-johau91-johau-ui-49e24416/badge.svg)](https://www.tensorblock.co/mcp/servers/github-johau91-johau-ui-49e24416)
+
 한국어로 부품을 찾고, 실제 화면 예시에서 색상과 모서리 모양을 조절한 다음, 필요한 React 코드만 가져가는 디자인 스튜디오입니다. AI 코딩 도구에서도 같은 부품을 검색하고 소스를 읽을 수 있습니다.
 
 [스튜디오 열기](https://ui.jhu.kr/) · [부품 목록](https://ui.jhu.kr/r/registry.json) · [디자인 스킬](skills/johau-ui-design/SKILL.md) · [MCP 연결 안내](https://ui.jhu.kr/?view=mcp) · [라이선스와 출처](THIRD_PARTY_NOTICES.md)
