@@ -672,6 +672,7 @@ function Home() {
         <a href="https://ui.jhu.kr/">johau.ui</a>
         <a href="https://github.com/Johau91/johau-ui">GitHub</a>
         <a href="https://github.com/Johau91/johau-ui/blob/main/THIRD_PARTY_NOTICES.md">오픈소스 라이선스</a>
+        <a href="https://glama.ai/mcp/connectors/kr.jhu/ui">Glama MCP</a>
       </footer>
     </div>
   )
